@@ -1,1 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>تفاصيل المباراة | EGS</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">EGS</span>
+      <div>
+        <strong>EGY SPORT</strong>
+        <small>مركز تفاصيل المباراة</small>
+      </div>
+    </div>
+    <a class="chip" href="../index.html">← الرئيسية</a>
+  </header>
+
+  <main class="container">
+    <section id="matchHeader" class="panel">
+      <p>جاري تحميل بيانات المباراة...</p>
+    </section>
+
+    <div class="tabs-bar">
+      <button class="tab-btn active" data-tab="overview" type="button">نظرة عامة</button>
+      <button class="tab-btn" data-tab="stats" type="button">الإحصائيات</button>
+      <button class="tab-btn" data-tab="lineups" type="button">التشكيل</button>
+    </div>
+
+    <section id="matchBody" class="panel"></section>
+  </main>
+
+  <script>
+    const STORAGE_THEME_KEY = "egs-theme";
+    const savedTheme = localStorage.getItem(STORAGE_THEME_KEY);
+    if (savedTheme) {
+      document.documentElement.dataset.theme = savedTheme;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const matchId = params.get("id");
+
+    const headerEl = document.getElementById("matchHeader");
+    const bodyEl = document.getElementById("matchBody");
+
+    let currentMatch = null;
+    let activeTab = "overview";
+
+    function renderTab() {
+      if (!currentMatch) return;
+
+      if (activeTab === "overview") {
+        bodyEl.innerHTML = `
+          <div class="stat-row"><span>البطولة</span><strong>${currentMatch.league || "-"}</strong></div>
+          <div class="stat-row"><span>الحالة</span><strong>${currentMatch.status || "-"}</strong></div>
+          <div class="stat-row"><span>الملعب</span><strong>${currentMatch.venue || "-"}</strong></div>
+          <div class="stat-row"><span>الموعد / النتيجة</span><strong>${currentMatch.time || "-"}</strong></div>
+        `;
+      } else if (activeTab === "stats") {
+        const s = currentMatch.stats || {};
+        bodyEl.innerHTML = `
+          <div class="stat-row"><span>الاستحواذ</span><strong>${s.possession || "-"}</strong></div>
+          <div class="stat-row"><span>التسديدات</span><strong>${s.shots || "-"}</strong></div>
+        `;
+      } else if (activeTab === "lineups") {
+        const l = currentMatch.lineups || {};
+        const a = Array.isArray(l.teamA) ? l.teamA : [];
+        const b = Array.isArray(l.teamB) ? l.teamB : [];
+        bodyEl.innerHTML = `
+          <div class="lineups-grid">
+            <div>
+              <strong>${currentMatch.teamA}</strong>
+              <ul>${a.map((p) => `<li>${p}</li>`).join("") || "<li>غير متاح</li>"}</ul>
+            </div>
+            <div>
+              <strong>${currentMatch.teamB}</strong>
+              <ul>${b.map((p) => `<li>${p}</li>`).join("") || "<li>غير متاح</li>"}</ul>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        renderTab();
+      });
+    });
+
+    async function initMatchPage() {
+      try {
+        const res = await fetch("../data/matches.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const matches = Array.isArray(data.matches) ? data.matches : [];
+        currentMatch = matches.find((m) => m.id === matchId) || matches[0];
+
+        if (!currentMatch) {
+          headerEl.innerHTML = `<p>لم يتم العثور على المباراة.</p>`;
+          return;
+        }
+
+        headerEl.innerHTML = `
+          <div class="match-top">
+            <span>${currentMatch.league || ""}</span>
+            <span class="status-pill">${currentMatch.status || ""}</span>
+          </div>
+          <div class="match-teams">
+            <div><strong>${currentMatch.teamA}</strong></div>
+            <div>
+              <div class="vs">${currentMatch.time || "VS"}</div>
+              <small>${currentMatch.venue || ""}</small>
+            </div>
+            <div><strong>${currentMatch.teamB}</strong></div>
+          </div>
+        `;
+
+        renderTab();
+      } catch {
+        headerEl.innerHTML = `<p>تعذر تحميل بيانات المباراة. شغّل المشروع عبر خادم محلي أو GitHub Pages.</p>`;
+      }
+    }
+
+    initMatchPage();
+  </script>
+</body>
+</html>
 
