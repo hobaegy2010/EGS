@@ -1,1 +1,102 @@
-
+{
+  "matches": [
+    {
+      "id": "fb-1",
+      "sport": "football",
+      "league": "الدوري المصري",
+      "day": "today",
+      "status": "قريبًا",
+      "teamA": "الأهلي",
+      "teamB": "الزمالك",
+      "time": "20:00",
+      "info": "معلومات المباراة",
+      "venue": "ستاد القاهرة",
+      "stats": { "possession": "55% - 45%", "shots": "14 - 9" },
+      "lineups": { "teamA": ["الشناوي", "هاني", "عبد المنعم"], "teamB": ["صبحي", "عمر جابر", "الونش"] }
+    },
+    {
+      "id": "fb-2",
+      "sport": "football",
+      "league": "دوري أبطال أوروبا",
+      "day": "yesterday",
+      "status": "انتهت",
+      "teamA": "ريال مدريد",
+      "teamB": "برشلونة",
+      "time": "2 - 1",
+      "info": "نتيجة نهائية",
+      "venue": "سانتياغو برنابيو",
+      "stats": { "possession": "48% - 52%", "shots": "12 - 15" },
+      "lineups": { "teamA": ["كورتوا", "كارفاخال", "روديجر"], "teamB": ["شتيجن", "كوندي", "أراوخو"] }
+    },
+    {
+      "id": "fb-3",
+      "sport": "football",
+      "league": "الدوري الإنجليزي",
+      "day": "tomorrow",
+      "status": "قريبًا",
+      "teamA": "ليفربول",
+      "teamB": "أرسنال",
+      "time": "18:30",
+      "info": "معلومات المباراة",
+      "venue": "أنفيلد",
+      "stats": { "possession": "51% - 49%", "shots": "16 - 11" },
+      "lineups": { "teamA": ["أليسون", "أرنولد", "فان دايك"], "teamB": ["رايا", "وايت", "ساليبا"] }
+    },
+    {
+      "id": "bk-1",
+      "sport": "basketball",
+      "league": "دوري السلة",
+      "day": "today",
+      "status": "قريبًا",
+      "teamA": "الاتحاد",
+      "teamB": "الجزيرة",
+      "time": "21:00",
+      "info": "معلومات المباراة",
+      "venue": "صالة برج العرب",
+      "stats": { "possession": "50% - 50%", "shots": "40 - 38" },
+      "lineups": { "teamA": ["لاعب 1", "لاعب 2"], "teamB": ["لاعب 3", "لاعب 4"] }
+    },
+    {
+      "id": "bk-2",
+      "sport": "basketball",
+      "league": "NBA",
+      "day": "yesterday",
+      "status": "انتهت",
+      "teamA": "ليكرز",
+      "teamB": "سيلتيكس",
+      "time": "104 - 99",
+      "info": "نتيجة نهائية",
+      "venue": "كريبتو دوت كوم أرينا",
+      "stats": { "possession": "53% - 47%", "shots": "44 - 41" },
+      "lineups": { "teamA": ["جيمس", "ديفيس"], "teamB": ["تيتوم", "براون"] }
+    },
+    {
+      "id": "vb-1",
+      "sport": "volleyball",
+      "league": "بطولة الطائرة",
+      "day": "today",
+      "status": "قريبًا",
+      "teamA": "الأهلي",
+      "teamB": "طلائع الجيش",
+      "time": "19:00",
+      "info": "معلومات المباراة",
+      "venue": "صالة الأمير عبد الله الفيصل",
+      "stats": { "possession": "-", "shots": "-" },
+      "lineups": { "teamA": ["قائد 1", "ليبرو 1"], "teamB": ["قائد 2", "ليبرو 2"] }
+    },
+    {
+      "id": "vb-2",
+      "sport": "volleyball",
+      "league": "بطولة الطائرة",
+      "day": "tomorrow",
+      "status": "قريبًا",
+      "teamA": "الزمالك",
+      "teamB": "سموحة",
+      "time": "17:00",
+      "info": "معلومات المباراة",
+      "venue": "صالة حسن مصطفى",
+      "stats": { "possession": "-", "shots": "-" },
+      "lineups": { "teamA": ["قائد 3", "ليبرو 3"], "teamB": ["قائد 4", "ليبرو 4"] }
+    }
+  ]
+}
