@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EGS | EGY SPORT</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">EGS</span>
+      <div>
+        <strong>EGY SPORT</strong>
+        <small>عالم الرياضة بين يديك</small>
+      </div>
+    </div>
+    <button id="themeToggle" class="chip" type="button">الوضع</button>
+  </header>
+
+  <main class="container">
+    <h1>كل الرياضة في مكان واحد</h1>
+    <p>تابع المباريات والنتائج والأخبار لحظة بلحظة</p>
+
+    <div class="sports-bar">
+      <button class="chip active" data-sport="football" type="button">كرة القدم</button>
+      <button class="chip" data-sport="basketball" type="button">كرة السلة</button>
+      <button class="chip" data-sport="volleyball" type="button">الكرة الطائرة</button>
+    </div>
+
+    <h2>المباريات</h2>
+    <div class="days-bar">
+      <button class="day-btn" data-day="yesterday" type="button">أمس</button>
+      <button class="day-btn active" data-day="today" type="button">اليوم</button>
+      <button class="day-btn" data-day="tomorrow" type="button">غدًا</button>
+    </div>
+
+    <div class="toolbar">
+      <input id="searchInput" class="search-input" type="search" placeholder="ابحث باسم الفريق أو البطولة...">
+      <button id="favOnlyBtn" class="chip" type="button">★ المفضلة فقط</button>
+    </div>
+
+    <section id="matchesList" class="matches-grid"></section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a class="active" href="index.html" data-nav="home">الرئيسية</a>
+    <a href="#matchesList" data-nav="matches">المباريات</a>
+    <a href="pages/match.html?id=fb-1" data-nav="leagues">البطولات</a>
+    <a href="#favOnlyBtn" id="navFavLink" data-nav="fav">المفضلة</a>
+    <a href="#top" data-nav="account">حسابي</a>
+  </nav>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
